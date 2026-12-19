@@ -32,6 +32,6 @@ If the user names tickets, they are the bundle: go to step 4.
 
    Under it, write one short line per ticket on why it belongs. Add at most one alternative bundle in the same form. Then wait for the user to confirm.
 
-5. On confirmation, run steps 2–9 of [`implement-spec`](../implement-spec/SKILL.md) with the bundle as the task graph. Blocking edges from step 3 decide the order; tickets with no edge between them run in parallel. The PR closes every ticket in the bundle.
+5. On confirmation, run every step of [`implement-spec`](../implement-spec/SKILL.md) from step 2 to the end with the bundle as the task graph. Blocking edges from step 3 above decide the order; tickets with no edge between them run in parallel. The PR closes every ticket in the bundle.
 
    Where the repository's `AGENTS.md` sets rules for branches, commits, PRs or marking a PR ready, its rules replace those of `implement-spec`.
