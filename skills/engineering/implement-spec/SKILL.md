@@ -32,15 +32,16 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - merges the integration branch tip into its own branch;
    - when the ticket changed anything other than Markdown, calls the Skill tool with `sol-loop` on the ticket's own diff: the base is `git merge-base HEAD <integration branch>`, in place of the default-branch base;
    - merges the integration branch tip again if it moved during the review, and re-runs the checks;
-   - reports **done** with the sol-loop ledger once Sol approves, or **stuck** with both sides of the dispute when the sol-loop ends stuck or Sol cannot run.
+   - writes its sol-loop ledger, with both sides of any dispute, to a file in the notes directory outside the repo (step 2's, or a new one);
+   - reports in one line: **done** once Sol approves, with its `Reviewed with sol-loop:` line, or **stuck** when the sol-loop ends stuck or Sol cannot run; either way with the ledger's path.
 
-5. Once an **implementer subagent** reports **done**, merge its work to the integration branch with a **merger subagent**. A **stuck** ticket stays unmerged: hold it and the tickets it blocks, keep working the rest of the frontier, and bring the dispute to the user to decide.
+5. Once an **implementer subagent** reports **done**, merge its work to the integration branch with a **merger subagent**. A **stuck** ticket stays unmerged: hold it and the tickets it blocks, keep working the rest of the frontier, and bring the dispute from its ledger to the user to decide.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
 7. Once all tickets are complete, call the Skill tool with `mattpocock-skills:code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. When the spec changed anything other than Markdown, call the Skill tool with `council` on the integration branch's diff against the default branch. Paste the spec and every ticket into the briefs. Run the council yourself; give each set of fixes the judge rules for to a fresh **implementer subagent**. This step is complete when a ruling says the council has approved and the run is recorded.
+8. When the spec changed anything other than Markdown, hand the council to a fresh **council subagent**. It calls the Skill tool with `council` on the integration branch's diff against the default branch, pastes the spec and every ticket into the briefs, makes the fixes the judge rules for itself, and reports in one line whether the council approved, with the run folder. This step is complete when the council subagent reports that a ruling approved and the run is recorded.
 
 9. If a draft PR exists, rewrite its body (keeping the closing references) with one `Reviewed with sol-loop:` line per ticket, comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch with each ticket's sol-loop result.
 
